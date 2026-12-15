@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國語期末互動複習｜第8課〈嘗嘗我的家鄉味〉</title>
+  <style>
+    :root {
+      --bg-cream: #faf7f0;
+      --card-white: #ffffff;
+      --note-yellow: #f9ecc3;
+      --note-border: #e6d396;
+      --mint-highlight: #d4edd9;
+      --mint-dark: #2e7d47;
+      --accent-orange: #e67e22;
+      --accent-blue: #3b6e9c;
+      --text-main: #2d2a26;
+      --text-muted: #6b645c;
+      --wrong-bg: #fde8e8;
+      --wrong-dark: #c0392b;
+      --shadow: 0 4px 14px rgba(45, 42, 38, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding-bottom: 64px;
+    }
+
+    header {
+      background: #fffdf9;
+      border-bottom: 2px solid #ece5d5;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 14px 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .brand-badge {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: #6e5819;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      background: #f0ebe0;
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--card-white);
+      color: var(--text-main);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    main {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section-panel {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sticky-card {
+      background: var(--note-yellow);
+      border: 1.5px solid var(--note-border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .white-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2b2620;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      margin: 14px 0 8px;
+      color: #4a3f30;
+    }
+
+    .highlight {
+      background: var(--mint-highlight);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: #fffdf6;
+      border: 1.5px solid #e7dcb9;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .structure-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .step-box {
+      background: #faf7f0;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .food-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .food-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6decb;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .food-card-body {
+      padding: 12px 14px;
+    }
+
+    .food-card-title {
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #2b2620;
+    }
+
+    .food-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .note-list {
+      list-style: none;
+    }
+
+    .note-list li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .note-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid #e6decb;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+
+    th {
+      background: #f4eee1;
+      font-weight: 700;
+    }
+
+    .radical-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .radical-item {
+      background: #fffdf8;
+      border: 1.5px solid #e5dcc9;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .radical-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .radical-char {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .radical-tag {
+      background: var(--mint-highlight);
+      color: var(--mint-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .idiom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 700px) {
+      .idiom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .idiom-box {
+      background: #fcfaf4;
+      border: 1.5px solid #e6decb;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .idiom-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    /* 互動造句練習區 */
+    .sentence-card {
+      background: #fffdf9;
+      border: 1.5px solid #e6decb;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .sentence-card.imitation-card {
+      background: #fffdf4;
+      border-color: #e6d396;
+    }
+
+    .sentence-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .sentence-word {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+
+    .sentence-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      background: #f4efe4;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .imitation-model {
+      font-size: 0.92rem;
+      background: #f7f3ea;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      color: #4a3f30;
+    }
+
+    .sentence-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #d8ceb9;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .sentence-input:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+    }
+
+    .sentence-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sentence-feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f4f8f4;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .sentence-feedback.show {
+      display: block;
+    }
+
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .flashcard {
+      background: #fffdf8;
+      border: 2px dashed #d8ccb4;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      user-select: none;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-orange);
+    }
+
+    .flashcard.revealed {
+      background: var(--mint-highlight);
+      border-style: solid;
+      border-color: var(--mint-dark);
+    }
+
+    .fc-word {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .fc-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard.revealed .fc-hint {
+      color: #184a28;
+      font-weight: 700;
+    }
+
+    .formula-box {
+      background: #f7f3ea;
+      border-left: 4px solid var(--accent-orange);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-weight: 700;
+    }
+
+    .quick-q-item {
+      border: 1.5px solid #ebe3d3;
+      background: #fffdf9;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quick-q-title {
+      font-weight: 800;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .quick-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .quick-btn {
+      border: 1.5px solid #dcd2be;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .quick-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f3f7fb;
+    }
+
+    .quick-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #184a28;
+    }
+
+    .quick-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .quick-ans-tip {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #f4f1e8;
+      display: none;
+    }
+
+    .quick-ans-tip.show {
+      display: block;
+    }
+
+    .quiz-dashboard {
+      background: var(--card-white);
+      border: 1.5px solid #e6decb;
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-group {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      color: var(--mint-dark);
+      margin-left: 4px;
+    }
+
+    .quiz-controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1.5px solid #d5cab5;
+      background: #fff;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      color: var(--text-main);
+    }
+
+    .action-btn:hover {
+      background: #f4efe4;
+    }
+
+    .action-btn.primary {
+      background: var(--mint-dark);
+      color: #fff;
+      border-color: var(--mint-dark);
+    }
+
+    .action-btn.primary:hover {
+      background: #236337;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #ece5d5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--mint-dark);
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--card-white);
+      border: 1.5px solid #ebe3d3;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-num {
+      background: var(--note-yellow);
+      border: 1px solid var(--note-border);
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .q-tag {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      background: #f3efe6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .q-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #e2d9c8;
+      background: #fffdf9;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-main);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: #f4f8fc;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eee7d7;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--mint-highlight);
+      border-color: var(--mint-dark);
+      color: #164726;
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--mint-dark);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-dark);
+      color: #7a1c15;
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--wrong-dark);
+      color: #fff;
+    }
+
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #f7f4ec;
+      border-left: 4px solid var(--mint-dark);
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span>📖 國語期末互動探究板</span>
+        <span class="brand-badge">第8課〈嘗嘗我的家鄉味〉</span>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="switchMainTab('review', this)">一、課文重點複習</button>
+        <button class="tab-btn" onclick="switchMainTab('quiz', this)">二、第8課考古題（25題）</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 第一部分：第8課文複習 ==================== -->
+    <section id="panel-review" class="section-panel active">
+
+      <!-- 1. 四道家鄉美食圖片卡 -->
+      <div class="white-card">
+        <h2>🍽️ 四道家鄉美食圖解</h2>
+        <div class="food-gallery">
+          <div class="food-card">
+            <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcSiIsPBHn6Y3kFnl8WxYDjDoFEy_zG6A_M7VTlk_7LfQiDMb_RXPMc5w6t4_euV707Hf7Tc0Qf8XDsZHpE" alt="日本壽司">
+            <div class="food-card-body">
+              <div class="food-card-title">🇯🇵 日本壽司</div>
+              <div class="food-card-desc">第一段：相撲米飯、魚蝦螺貝、山葵</div>
+            </div>
+          </div>
+          <div class="food-card">
+            <img src="https://cdn2.ettoday.net/images/3266/d3266422.jpg" alt="印度咖哩與麥餅">
+            <div class="food-card-body">
+              <div class="food-card-title">🇮🇳 印度咖哩與麥餅</div>
+              <div class="food-card-desc">第二段：香料澡、酸奶旋律、瑜伽麥餅</div>
+            </div>
+          </div>
+          <div class="food-card">
+            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcToOkcS3mprBfjTtlVf6znbHKA66LU5rwentrWpI6ioAGxmdhZ602081qR0SlQNGShFfIq3z5h-VjDHiMQ" alt="義大利披薩">
+            <div class="food-card-body">
+              <div class="food-card-title">🇮🇹 義大利披薩</div>
+              <div class="food-card-desc">第三段：麵團甩圓扁、紅白綠、窯裡發火</div>
+            </div>
+          </div>
+          <div class="food-card">
+            <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcSg8yE9N3ywYR2_q0Vn83FW1znyezD0zn6N_5kHnzvXoETkVfd40e0GGgQ2kwKoIgCZL3e9OfHYkEyJ8Z4" alt="韓國泡菜">
+            <div class="food-card-body">
+              <div class="food-card-title">🇰🇷 韓國泡菜</div>
+              <div class="food-card-desc">第四段：白菜鹽巴暖身、大缸疊羅漢</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 課文大意與結構脈絡 -->
+      <div class="white-card">
+        <h2>🧭 課文大意與結構脈絡</h2>
+        <div class="summary-box">
+          <strong>📝 課文大意：</strong>本課是一首現代<span class="highlight">童詩</span>（作者：王宗仁）。作者運用生動的擬人想像與感官描寫，帶領我們品嘗不同家鄉的特色美食，展現<span class="highlight">熱情分享與欣賞多元文化</span>的快樂。
+        </div>
+        <div class="structure-steps">
+          <div class="step-box">
+            <div class="step-badge">第一段・起</div>
+            <p><strong>日本壽司：</strong>以「相撲米飯」搭配「魚蝦螺貝」與「山葵」，開啟味蕾之旅。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-badge">第二段・承</div>
+            <p><strong>印度咖哩與麥餅：</strong>青菜肉塊洗「香料澡」，伴隨酸奶旋律與瑜伽麥餅。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-badge">第三段・轉</div>
+            <p><strong>義大利披薩：</strong>麵團甩成圓扁狀，鋪上紅白綠配料進烤窯烘烤。</p>
+          </div>
+          <div class="step-box">
+            <div class="step-badge">第四段・合</div>
+            <p><strong>韓國泡菜：</strong>大白菜抹鹽巴暖身、放進大缸醃漬，收束全文美味。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 生字與部首整理 -->
+      <div class="white-card">
+        <h2>🧩 本課重點生字與部首</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem;">考試常考部首辨識與易錯字音形，先記牢部首意義再看字形：</p>
+        <div class="radical-grid">
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">葵（ㄎㄨㄟˊ）</span>
+              <span class="radical-tag">艸部</span>
+            </div>
+            <div style="font-size:0.9rem;">山葵調味，非「揆」</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">稠（ㄔㄡˊ）</span>
+              <span class="radical-tag">禾部</span>
+            </div>
+            <div style="font-size:0.9rem;">濃稠醬汁，非「愁」</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">缸（ㄍㄤ）</span>
+              <span class="radical-tag">缶部</span>
+            </div>
+            <div style="font-size:0.9rem;">陶製大缸，非「石」或「綱」</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">窯（ㄧㄠˊ）</span>
+              <span class="radical-tag">穴部</span>
+            </div>
+            <div style="font-size:0.9rem;">烤窯烘烤，讀作 ㄧㄠˊ</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">瑜（ㄩˊ）</span>
+              <span class="radical-tag">玉部</span>
+            </div>
+            <div style="font-size:0.9rem;">「瑜伽」雙字皆為玉部</div>
+          </div>
+          <div class="radical-item">
+            <div class="radical-top">
+              <span class="radical-char">螺（ㄌㄨㄛˊ）</span>
+              <span class="radical-tag">虫部</span>
+            </div>
+            <div style="font-size:0.9rem;">魚蝦螺貝，讀作 ㄌㄨㄛˊ</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. 速記手冊 + 四段美食表 -->
+      <div class="grid-2">
+        <div class="sticky-card">
+          <h2>📌 第 8 課 期末考速記手冊</h2>
+          <ul class="note-list">
+            <li><strong>文體與作者：</strong>現代<span class="highlight">童詩</span>（作者：王宗仁）。</li>
+            <li><strong>核心重點：</strong>擬人修辭、感官描寫、各國美食文化。</li>
+            <li><strong>詞語辨析：</strong>
+              <br>・「菜頭」是指<span class="highlight">白蘿蔔</span>。
+              <br>・「劈里啪啦」是<span class="highlight">擬聲詞</span>（摹聲），不是四字成語喔！
+            </li>
+            <li><strong>常考觀念：</strong>品嘗異國美食時，要抱持欣賞與分享的心態，尊重多元文化。</li>
+          </ul>
+        </div>
+
+        <div class="white-card" style="margin-bottom:0;">
+          <h2>🍱 課文四段美食大解密</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>段落</th>
+                <th>關鍵描寫線索</th>
+                <th>聯想料理</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>第一段</strong></td>
+                <td>相撲米飯、魚蝦螺貝、山葵</td>
+                <td>🇯🇵 日本壽司</td>
+              </tr>
+              <tr>
+                <td><strong>第二段</strong></td>
+                <td>香料澡、酸奶旋律、瑜伽麥餅</td>
+                <td>🇮🇳 印度咖哩與麥餅</td>
+              </tr>
+              <tr>
+                <td><strong>第三段</strong></td>
+                <td>麵團甩圓扁、紅白綠、窯裡發火</td>
+                <td>🇮🇹 義大利披薩</td>
+              </tr>
+              <tr>
+                <td><strong>第四段</strong></td>
+                <td>大白菜鹽巴暖身、大缸疊羅漢</td>
+                <td>🇰🇷 韓國泡菜</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 5. 易錯字音字形翻卡 -->
+      <div class="white-card">
+        <h2>🔤 易錯字音・字形翻卡考驗（點擊卡片看答案）</h2>
+        <div class="flashcard-grid">
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">山「葵」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄎㄨㄟˊ（艸部）</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">濃「稠」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄔㄡˊ（禾部）</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">大「缸」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄍㄤ（缶部）</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「窯」烤</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄧㄠˊ（穴部）</div>
+          </div>
+          <div class="flashcard" onclick="toggleFlashcard(this)">
+            <div class="fc-word">「瑜伽」</div>
+            <div class="fc-hint">點擊看注音與部首</div>
+            <div class="fc-hint" style="display:none">ㄩˊ ㄐㄧㄚ（皆為玉部）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. 精選成語與造句 + 互動造句練習（含擬人句型仿寫＆疊字短語仿寫） -->
+      <div class="white-card">
+        <h2>📚 精選成語與詞語運用</h2>
+        <div class="idiom-grid">
+          <div class="idiom-box">
+            <div class="idiom-title">多采多姿</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>形容豐富多樣、生動精采。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>學校的活動豐富多樣，讓我們的校園生活<span class="highlight">多采多姿</span>。</p>
+          </div>
+          <div class="idiom-box">
+            <div class="idiom-title">呼朋引伴</div>
+            <p style="font-size:0.94rem;"><strong>意思：</strong>招引朋友、同伴一起行動。</p>
+            <p style="font-size:0.94rem; margin-top:4px;"><strong>例句：</strong>一到放學時間，大家就<span class="highlight">呼朋引伴</span>一起去操場運動。</p>
+          </div>
+        </div>
+        <div class="formula-box" style="margin-top:14px;">
+          ⚠️ 詞語提醒：「劈里啪啦」是<strong>擬聲詞（摹聲詞）</strong>，用來模仿聲音，不是四字成語喔！
+        </div>
+
+        <h3 style="margin-top:20px;">✏️ 互動造句練習區（詞語造句＋擬人句型仿寫＋疊字短語仿寫）</h3>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:12px;">先在輸入框寫出自己的句子或短語，再按「檢視範例與提醒」與孩子一起討論！</p>
+        <div id="sentence-practice-box"></div>
+      </div>
+
+      <!-- 7. 修辭與句型拆解 -->
+      <div class="white-card">
+        <h2>✍️ 修辭技巧與句型拆解</h2>
+        <ul class="note-list">
+          <li><strong>擬人修辭：</strong>把食物或物品當作人來描寫動作與情感。例如：<span class="highlight">麵團呼著氣睡得鮮甜</span>、<span class="highlight">大白菜抹上鹽巴做暖身操</span>。</li>
+          <li><strong>譬喻修辭：</strong>用相似的事物來比喻另一件事物。例如：青菜肉塊洗<span class="highlight">「香料澡」</span>（把濃稠的咖哩醬汁比喻成洗澡水）。</li>
+        </ul>
+
+        <div class="formula-box">
+          短語結構：「熱熱的」＋「濃濃稠稠的」＋「香料澡」<br>
+          👉 疊字形容詞 ＋ 疊字形容詞 ＋ 的 ＋ 名詞（⚠️ 中間不能放動詞，如「走著、看著」）
+        </div>
+        <ul class="note-list">
+          <li><strong>短語範例：</strong><span class="highlight">甜甜的香香濃濃的巧克力醬</span>、圓圓的大大的披薩、紅紅的溼溼黏黏的白菜。</li>
+          <li><strong>句子仿寫範例：</strong>
+            <br>・原句：軟軟的麵團們正呼著氣睡得鮮甜。
+            <br>・仿寫：<span class="highlight">金黃的玉米粒們正手拉著手在熱鍋裡跳著舞。</span>（抓住外觀特徵 ＋ 賦予人的動作情感）
+          </li>
+        </ul>
+      </div>
+
+      <!-- 8. 課文複習快問快答 -->
+      <div class="white-card">
+        <h2>⚡ 課文重點快問快答（6 題）</h2>
+        <p style="color:var(--text-muted); font-size:0.93rem; margin-bottom:12px;">複習完上方筆記後，點選選項立即測試自己記熟了沒！</p>
+        <div id="quick-quiz-box"></div>
+      </div>
+
+    </section>
+
+    <!-- ==================== 第二部分：第8課考古題25題 ==================== -->
+    <section id="panel-quiz" class="section-panel">
+      <div class="quiz-dashboard">
+        <div class="stats-group">
+          <div class="stat-item">已作答：<span class="stat-num" id="stat-answered">0</span> / 25</div>
+          <div class="stat-item">答對題數：<span class="stat-num" id="stat-correct">0</span></div>
+          <div class="stat-item">目前得分：<span class="stat-num" id="stat-score">0</span> 分</div>
+        </div>
+        <div class="quiz-controls">
+          <button class="action-btn" id="btn-filter-wrong" onclick="toggleWrongOnly()">🔍 只看答錯題目</button>
+          <button class="action-btn primary" onclick="resetQuiz()">🔄 全部重新作答</button>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-bar"></div>
+        </div>
+      </div>
+
+      <div id="quiz-container"></div>
+    </section>
+  </main>
+
+  <script>
+    function toggleFlashcard(card) {
+      card.classList.toggle('revealed');
+      const hints = card.querySelectorAll('.fc-hint');
+      const isRev = card.classList.contains('revealed');
+      hints[0].style.display = isRev ? 'none' : 'block';
+      hints[1].style.display = isRev ? 'block' : 'none';
+    }
+
+    function switchMainTab(tabName, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + tabName).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 互動造句練習資料（含詞語造句、擬人句型仿寫、疊字短語仿寫）
+    const sentenceTasks = [
+      {
+        type: "word",
+        word: "多采多姿",
+        hint: "詞語造句｜描寫豐富多樣、精采的生活或活動",
+        model: "",
+        placeholder: "例如：假日和家人一起去逛夜市，讓我的週末變得多采多姿。",
+        sample: "假日和家人一起去逛夜市，讓我的週末變得多采多姿。",
+        checkTip: "檢核重點：是否寫出「豐富精采」的景象？「采」字不要寫成「彩」。"
+      },
+      {
+        type: "word",
+        word: "呼朋引伴",
+        hint: "詞語造句｜寫出大家相約一起出遊、玩耍或學習",
+        model: "",
+        placeholder: "例如：到了週末早晨，鄰居的小朋友常呼朋引伴去公園騎腳踏車。",
+        sample: "到了週末早晨，鄰居的小朋友常呼朋引伴去公園騎腳踏車。",
+        checkTip: "檢核重點：是否呈現「找朋友同伴一起行動」的畫面？"
+      },
+      {
+        type: "word",
+        word: "濃稠",
+        hint: "詞語造句｜形容湯汁、醬汁或粥品濃而不稀",
+        model: "",
+        placeholder: "例如：媽媽熬煮的玉米濃湯十分濃稠，喝起來暖心又香甜。",
+        sample: "媽媽熬煮的玉米濃湯十分濃稠，喝起來暖心又香甜。",
+        checkTip: "檢核重點：是否正確使用在「濃而不稀」的液體或醬汁？「稠」是禾部，不是「愁」。"
+      },
+      {
+        type: "word",
+        word: "鮮甜",
+        hint: "詞語造句｜形容海鮮、蔬菜或水果新鮮甘甜的味道",
+        model: "",
+        placeholder: "例如：剛採收的甜玉米吃起來非常鮮甜，讓人忍不住一口接一口。",
+        sample: "剛採收的甜玉米吃起來非常鮮甜，讓人忍不住一口接一口。",
+        checkTip: "檢核重點：是否描寫出食物新鮮甘美的口感？"
+      },
+      {
+        type: "imitation-sentence",
+        word: "擬人句型仿寫",
+        hint: "句型仿寫｜外觀特徵 ＋ 人的動作或情感",
+        model: "<strong>課文原句：</strong>軟軟的麵團們正呼著氣睡得鮮甜。",
+        placeholder: "例如：金黃的玉米粒們正手拉著手在熱鍋裡跳著舞。",
+        sample: "金黃的玉米粒們正手拉著手在熱鍋裡跳著舞。（另一例：圓圓的紅蘋果正穿著亮晶晶的外衣對大家微笑。）",
+        checkTip: "檢核重點：有沒有先寫出物品/食物的外觀特徵，再賦予它像人一樣的動作或心情？"
+      },
+      {
+        type: "imitation-phrase",
+        word: "疊字短語仿寫",
+        hint: "短語仿寫｜疊字形容詞 ＋ 疊字形容詞 ＋ 的 ＋ 名詞",
+        model: "<strong>課文短語：</strong>熱熱的濃濃稠稠的香料澡",
+        placeholder: "例如：甜甜的香香濃濃的巧克力醬",
+        sample: "甜甜的香香濃濃的巧克力醬（另一例：圓圓的大大的起司披薩）",
+        checkTip: "檢核重點：是不是兩個「疊字形容詞」搭配「名詞」？⚠️ 注意中間不要放動詞（如走著、看著）喔！"
+      }
+    ];
+
+    function renderSentencePractice() {
+      const box = document.getElementById('sentence-practice-box');
+      box.innerHTML = '';
+
+      sentenceTasks.forEach((task, idx) => {
+        const card = document.createElement('div');
+        const isImitation = task.type !== 'word';
+        card.className = isImitation ? 'sentence-card imitation-card' : 'sentence-card';
+
+        const titleText = task.type === 'word'
+          ? `造句詞語：「${task.word}」`
+          : `✨ ${task.word}`;
+
+        card.innerHTML = `
+          <div class="sentence-head">
+            <span class="sentence-word">${titleText}</span>
+            <span class="sentence-hint">${task.hint}</span>
+          </div>
+          ${task.model ? `<div class="imitation-model">${task.model}</div>` : ''}
+          <input type="text" class="sentence-input" id="s-input-${idx}" placeholder="${task.placeholder}" />
+          <div class="sentence-actions">
+            <button class="action-btn primary" onclick="checkSentence(${idx})">✨ 檢視範例與提醒</button>
+            <button class="action-btn" onclick="clearSentence(${idx})">清除重寫</button>
+          </div>
+          <div class="sentence-feedback" id="s-fb-${idx}"></div>
+        `;
+        box.appendChild(card);
+      });
+    }
+
+    function checkSentence(idx) {
+      const task = sentenceTasks[idx];
+      const inputEl = document.getElementById(`s-input-${idx}`);
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      const userText = inputEl.value.trim();
+
+      let statusLine = "";
+      if (!userText) {
+        statusLine = "📝 還沒有輸入內容喔！可以先試著寫寫看，再參考下方範例：";
+      } else if (task.type === 'word') {
+        const hasWord = userText.includes(task.word);
+        statusLine = hasWord
+          ? `✅ 很棒！句子中有用到「<strong>${task.word}</strong>」，來看看參考範例與檢核提醒：`
+          : `💡 提醒：你的句子裡還沒出現「<strong>${task.word}</strong>」這個詞語喔！可以試著加進去：`;
+      } else {
+        statusLine = "✅ 寫得很棒！來對照下方範例與仿寫檢核重點，看看還可以怎麼更生動：";
+      }
+
+      fbEl.innerHTML = `
+        <div style="margin-bottom:6px;">${statusLine}</div>
+        <div style="margin-bottom:6px;"><strong>參考範例：</strong>${task.sample}</div>
+        <div style="color:var(--text-muted);">${task.checkTip}</div>
+      `;
+      fbEl.classList.add('show');
+    }
+
+    function clearSentence(idx) {
+      document.getElementById(`s-input-${idx}`).value = '';
+      const fbEl = document.getElementById(`s-fb-${idx}`);
+      fbEl.classList.remove('show');
+      fbEl.innerHTML = '';
+    }
+
+    const quickQuestions = [
+      {
+        q: "1. 〈嘗嘗我的家鄉味〉的文體與作者是？",
+        opts: ["現代童詩／王宗仁", "記敘文／林海音", "說明文／琦君"],
+        ans: 0,
+        tip: "本課是王宗仁創作的現代童詩。"
+      },
+      {
+        q: "2. 課文中提到的「菜頭」是指哪一種食材？",
+        opts: ["高麗菜", "白蘿蔔", "馬鈴薯"],
+        ans: 1,
+        tip: "「菜頭」就是指白蘿蔔。"
+      },
+      {
+        q: "3. 「缸」字屬於哪一個部首？",
+        opts: ["石部", "缶部", "山部"],
+        ans: 1,
+        tip: "「缸」是缶（ㄈㄡˇ）部，與陶製容器有關。"
+      },
+      {
+        q: "4. 「劈里啪啦」屬於哪一種詞語？",
+        opts: ["四字成語", "擬聲詞（摹聲詞）", "方位詞"],
+        ans: 1,
+        tip: "「劈里啪啦」是模仿聲音的擬聲詞，不是成語喔！"
+      },
+      {
+        q: "5. 「青菜肉塊洗香料澡」主要使用了哪兩種修辭？",
+        opts: ["擬人與譬喻", "設問與排比", "反問與頂真"],
+        ans: 0,
+        tip: "把青菜肉塊當人洗澡是擬人，把咖哩醬汁比喻成洗澡水是譬喻。"
+      },
+      {
+        q: "6. 「熱熱的濃濃稠稠的香料澡」中間不能放哪一類詞語？",
+        opts: ["形容詞", "動詞（如走著、看著）", "名詞"],
+        ans: 1,
+        tip: "此短語結構為「疊字形容詞＋疊字形容詞＋的＋名詞」，不可混入動詞。"
+      }
+    ];
+
+    function renderQuickQuiz() {
+      const box = document.getElementById('quick-quiz-box');
+      box.innerHTML = '';
+      quickQuestions.forEach((item) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'quick-q-item';
+
+        const title = document.createElement('div');
+        title.className = 'quick-q-title';
+        title.textContent = item.q;
+        wrap.appendChild(title);
+
+        const optsDiv = document.createElement('div');
+        optsDiv.className = 'quick-opts';
+
+        const tipDiv = document.createElement('div');
+        tipDiv.className = 'quick-ans-tip';
+        tipDiv.textContent = `💡 解析：${item.tip}`;
+
+        item.opts.forEach((optText, optIndex) => {
+          const btn = document.createElement('button');
+          btn.className = 'quick-btn';
+          btn.textContent = optText;
+          btn.onclick = () => {
+            optsDiv.querySelectorAll('.quick-btn').forEach((b, idx) => {
+              b.disabled = true;
+              if (idx === item.ans) b.classList.add('correct');
+              else if (idx === optIndex) b.classList.add('wrong');
+            });
+            tipDiv.classList.add('show');
+          };
+          optsDiv.appendChild(btn);
+        });
+
+        wrap.appendChild(optsDiv);
+        wrap.appendChild(tipDiv);
+        box.appendChild(wrap);
+      });
+    }
+
+    const questions = [
+      {
+        tag: "字音辨析",
+        q: "下列「 」中的字，哪一組讀音完全正確？",
+        options: [
+          "山「葵」：ㄎㄨㄟˊ ／ 濃「稠」：ㄔㄡˊ",
+          "「窯」烤：ㄧㄠˇ ／ 大「缸」：ㄍㄤ",
+          "「瑜」伽：ㄩˊ ／ 「螺」貝：ㄋㄨㄛˊ",
+          "「酸」奶：ㄙㄨㄢ ／ 「鮮」甜：ㄒㄧㄢˇ"
+        ],
+        ans: 0,
+        exp: "「山葵」讀作 ㄎㄨㄟˊ，「濃稠」讀作 ㄔㄡˊ。B 的「窯」應為 ㄧㄠˊ；C 的「螺」應為 ㄌㄨㄛˊ；D 的「鮮」應為 ㄒㄧㄢ。"
+      },
+      {
+        tag: "字形與部首",
+        q: "關於第 8 課生字的「部首」配對，下列何者完全正確？",
+        options: [
+          "缸：石部 ／ 稠：衣部",
+          "葵：艸部 ／ 缸：缶部",
+          "稠：禾部 ／ 窯：山部",
+          "瑜：王部 ／ 葵：木部"
+        ],
+        ans: 1,
+        exp: "「葵」是艸部；「缸」是缶（ㄈㄡˇ）部，指陶製容器；「稠」是禾部；「窯」是穴部。"
+      },
+      {
+        tag: "詞義理解",
+        q: "〈嘗嘗我的家鄉味〉課文中提到的「菜頭」，是指哪一種食材？",
+        options: [
+          "大白菜",
+          "馬鈴薯",
+          "白蘿蔔",
+          "高麗菜"
+        ],
+        ans: 2,
+        exp: "課文中提到的「菜頭」是指白蘿蔔。"
+      },
+      {
+        tag: "文體與作者",
+        q: "〈嘗嘗我的家鄉味〉的文體是什麼？作者是誰？",
+        options: [
+          "記敘文；作者是林海音",
+          "現代童詩；作者是王宗仁",
+          "說明文；作者是琦君",
+          "寓言故事；作者是楊喚"
+        ],
+        ans: 1,
+        exp: "〈嘗嘗我的家鄉味〉是一首現代童詩，作者是王宗仁。"
+      },
+      {
+        tag: "課文主旨",
+        q: "這首詩的主要意旨是什麼？",
+        options: [
+          "批評速食文化，提倡每個人都應該學會做異國料理",
+          "說明做菜非常辛苦，麵團和青菜都會發脾氣抗議",
+          "藉由生動想像介紹家鄉美食，展現熱情分享與欣賞多元文化的快樂",
+          "詳細記錄各國料理的烹飪步驟與食譜"
+        ],
+        ans: 2,
+        exp: "本課透過生動的擬人想像描寫各國美食，傳達熱情分享與欣賞多元文化的快樂。"
+      },
+      {
+        tag: "第一段內容",
+        q: "課文第一段提到「相撲米飯、魚蝦螺貝、山葵」，是在描寫哪一道美食？",
+        options: [
+          "韓國泡菜",
+          "義大利披薩",
+          "日本壽司",
+          "印度咖哩"
+        ],
+        ans: 2,
+        exp: "米飯搭配魚蝦螺貝與山葵，描寫的是日本壽司。"
+      },
+      {
+        tag: "第二段內容",
+        q: "課文中「青菜肉塊洗著熱熱的濃濃稠稠的香料澡」，指的是哪一國的料理？",
+        options: [
+          "印度咖哩與麥餅",
+          "義大利麵",
+          "日本拉麵",
+          "韓國部隊鍋"
+        ],
+        ans: 0,
+        exp: "熱熱濃稠的香料澡搭配酸奶、瑜伽麥餅，描寫的是印度咖哩與麥餅。"
+      },
+      {
+        tag: "第三段內容",
+        q: "課文中描寫「麵團被甩得圓圓扁扁，放進窯裡發火」，是在介紹哪一道料理？",
+        options: [
+          "法國麵包",
+          "義大利披薩",
+          "印度麥餅",
+          "臺灣蔥油餅"
+        ],
+        ans: 1,
+        exp: "甩成圓圓扁扁、鋪上紅白綠配料並送進烤窯的，是義大利披薩。"
+      },
+      {
+        tag: "第四段內容",
+        q: "課文第四段提到「白菜鹽巴暖身、大缸疊羅漢」，是在描寫哪一道家鄉味？",
+        options: [
+          "日本壽司",
+          "印度咖哩",
+          "義大利披薩",
+          "韓國泡菜"
+        ],
+        ans: 3,
+        exp: "大白菜抹鹽巴暖身、放進大缸醃漬，描寫的是韓國泡菜。"
+      },
+      {
+        tag: "修辭技巧",
+        q: "「軟軟的麵團們正呼著氣睡得鮮甜」這句話主要運用了哪一種修辭法？",
+        options: [
+          "設問",
+          "誇飾",
+          "擬人",
+          "排比"
+        ],
+        ans: 2,
+        exp: "將「麵團」當作人一樣會「呼著氣睡覺」，屬於擬人修辭。"
+      },
+      {
+        tag: "修辭技巧",
+        q: "「青菜肉塊洗『香料澡』」把濃稠的咖哩醬汁比喻成洗澡水，這運用了什麼修辭？",
+        options: [
+          "譬喻",
+          "頂真",
+          "反問",
+          "對偶"
+        ],
+        ans: 0,
+        exp: "把咖哩醬汁比喻成「香料澡」，屬於譬喻修辭。"
+      },
+      {
+        tag: "修辭判斷",
+        q: "下列哪一句「沒有」使用擬人修辭？",
+        options: [
+          "大白菜抹上鹽巴，在盆子裡做著暖身操。",
+          "麵團呼著氣睡得鮮甜。",
+          "這道料理吃起來香濃又可口。",
+          "米飯與魚蝦螺貝開心地聚在一起。"
+        ],
+        ans: 2,
+        exp: "C 只是單純描寫食物的味道與口感，沒有賦予物品人的動作或情感。"
+      },
+      {
+        tag: "詞語性質",
+        q: "「劈里啪啦」在語詞分類上屬於哪一種詞語，不是四字成語？",
+        options: [
+          "連接詞",
+          "擬聲詞（摹聲詞）",
+          "方位詞",
+          "數量詞"
+        ],
+        ans: 1,
+        exp: "「劈里啪啦」是模仿聲音的「擬聲詞」（摹聲詞），不是四字成語。"
+      },
+      {
+        tag: "短語結構",
+        q: "照樣寫短語：「熱熱的濃濃稠稠的香料澡」的結構是「疊字形容詞＋疊字形容詞＋的＋名詞」。下列哪一個最符合？",
+        options: [
+          "輕輕的慢慢走著的散步步道",
+          "靜靜的看著大家的廚房阿姨",
+          "甜甜的香香濃濃的巧克力醬",
+          "快樂的跑來跑去的小朋友"
+        ],
+        ans: 2,
+        exp: "「甜甜的」（疊字形容詞）＋「香香濃濃的」（疊字形容詞）＋「巧克力醬」（名詞），完全符合結構！"
+      },
+      {
+        tag: "短語練習",
+        q: "照樣寫短語時，下列哪一個選項「不符合」『疊字形容詞＋疊字形容詞＋名詞』的結構？",
+        options: [
+          "圓圓的大大的披薩",
+          "紅紅的溼溼黏黏的白菜",
+          "冰冰的酸酸甜甜的果汁",
+          "大聲的拍手叫好的觀眾"
+        ],
+        ans: 3,
+        exp: "D 選項「大聲的」不是疊字，「拍手叫好的」是動詞片語，因此不符合。"
+      },
+      {
+        tag: "短語詞性",
+        q: "拆解短語「熱熱的濃濃稠稠的香料澡」時，哪一個提醒最重要？",
+        options: [
+          "中間不能放動詞（如「走著、看著」）",
+          "一定要放四字成語",
+          "名詞前面不能有「的」",
+          "只能寫甜的食物"
+        ],
+        ans: 0,
+        exp: "本短語由疊字形容詞與名詞組成，注意不要把動詞（如走著、看著）混入形容詞位置。"
+      },
+      {
+        tag: "句子仿寫",
+        q: "仿照原句「軟軟的麵團們正呼著氣睡得鮮甜」，如果要擬人描寫「爆米花」，哪一句最生動？",
+        options: [
+          "黃黃的玉米粒在鍋子裡受熱後溫度變得非常高。",
+          "金黃的玉米粒們正手拉著手在熱鍋裡跳著舞。",
+          "好吃的爆米花在電影院被大家一口一口吃光。",
+          "玉米粒放進鍋子裡加上奶油和砂糖就完成了。"
+        ],
+        ans: 1,
+        exp: "B 選項抓住「金黃」的外觀特徵，並賦予玉米粒「手拉著手跳舞」的人類動作，最符合擬人仿寫。"
+      },
+      {
+        tag: "句子仿寫要訣",
+        q: "進行第 8 課的擬人句子仿寫時，最好的秘訣是什麼？",
+        options: [
+          "抓住外觀特徵 ＋ 賦予人的動作情感",
+          "只寫食材的價格與重量",
+          "整句都用問號結尾",
+          "把所有字都改成注音符號"
+        ],
+        ans: 0,
+        exp: "先描寫食材或事物的外觀特徵，再賦予它人的動作或情感，句子就會既具體又生動。"
+      },
+      {
+        tag: "成語應用",
+        q: "「學校舉辦的園遊會活動豐富多樣，讓我們的校園生活□□□□。」空格中最適合填入哪一個成語？",
+        options: [
+          "呼朋引伴",
+          "多采多姿",
+          "千篇一律",
+          "雪中送炭"
+        ],
+        ans: 1,
+        exp: "「多采多姿」形容豐富多樣、充滿樂趣，符合句意。"
+      },
+      {
+        tag: "成語應用",
+        q: "「一到下課鐘響，操場上就看見同學們□□□□地一起去打籃球。」空格中最適合填入哪一個成語？",
+        options: [
+          "孤苦伶仃",
+          "多采多姿",
+          "呼朋引伴",
+          "視而不見"
+        ],
+        ans: 2,
+        exp: "「呼朋引伴」指招引朋友、同伴一起行動。"
+      },
+      {
+        tag: "字音字義大考驗",
+        q: "下列關於第 8 課字音與字義的敘述，哪一項完全正確？",
+        options: [
+          "「濃稠」的「稠」讀作 ㄔㄡ，意思是稀疏流動",
+          "「大缸」的「缸」是「石」部，指陶製容器",
+          "「山葵」的「葵」讀作 ㄎㄨㄟˊ，常用來作為辛辣調味",
+          "「窯」烤的「窯」讀作 ㄧㄠˇ，意思是冷凍櫃"
+        ],
+        ans: 2,
+        exp: "「山葵」的「葵」讀作 ㄎㄨㄟˊ（艸部），可作辛辣調味。A 應讀 ㄔㄡˊ 且指濃而不稀；B 應為「缶」部；D 應讀 ㄧㄠˊ 且指燒製器物的設施。"
+      },
+      {
+        tag: "錯別字偵錯",
+        q: "下列哪一個句子「沒有」錯別字？",
+        options: [
+          "媽媽在廚房裡煮了一鍋濃愁的咖哩。",
+          "韓國泡菜要放進陶製的大綱裡醃漬。",
+          "披薩放進窯裡烘烤，香氣四溢。",
+          "這道日本料理需要搭配一點山揆醬才夠味。"
+        ],
+        ans: 2,
+        exp: "A 應為「濃稠」；B 應為「大缸」；D 應為「山葵」。只有 C 完全正確！"
+      },
+      {
+        tag: "字義辨析",
+        q: "「鮮甜」的「鮮」字意思，與下列哪一個詞語中的「鮮」最接近？",
+        options: [
+          "「鮮」少出門",
+          "「鮮」為人知",
+          "菜餚「鮮」美",
+          "「鮮」紅色的外衣"
+        ],
+        ans: 2,
+        exp: "「鮮甜」與「菜餚鮮美」的「鮮」都指味道美好、新鮮可口。"
+      },
+      {
+        tag: "飲食文化聯想",
+        q: "如果課文中出現「酸奶旋律」與「瑜伽麥餅」，最可能是在描寫哪一種美食組合？",
+        options: [
+          "壽司與味噌湯",
+          "印度咖哩與麥餅",
+          "泡菜與年糕",
+          "披薩與沙拉"
+        ],
+        ans: 1,
+        exp: "課文第二段將香料澡、酸奶旋律與瑜伽麥餅連結在一起，呈現印度美食的特色。"
+      },
+      {
+        tag: "閱讀理解總結",
+        q: "讀完〈嘗嘗我的家鄉味〉後，我們在品嘗不同家鄉美食時，應該抱持什麼態度？",
+        options: [
+          "只要不是自己平常吃的就排斥不吃",
+          "開放心胸去認識與欣賞不同文化的特色，並樂於分享",
+          "只挑最貴的菜色吃，其他都不看",
+          "笑話別人家鄉食物的名字很奇怪"
+        ],
+        ans: 1,
+        exp: "透過品嘗家鄉味，我們能學會尊重與欣賞多元文化，也體會分享帶來的快樂。"
+      }
+    ];
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let showWrongOnly = false;
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      questions.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isWrong = chosen !== null && chosen !== item.ans;
+
+        if (showWrongOnly && !isWrong) return;
+
+        const card = document.createElement('div');
+        card.className = 'q-card';
+
+        let optionsHtml = '';
+        item.options.forEach((optText, optIdx) => {
+          let btnClass = 'opt-btn';
+          let disabled = '';
+          if (chosen !== null) {
+            disabled = 'disabled';
+            if (optIdx === item.ans) btnClass += ' correct';
+            else if (optIdx === chosen) btnClass += ' wrong';
+          }
+          optionsHtml += `
+            <button class="${btnClass}" ${disabled} onclick="selectOption(${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span>${optText}</span>
+            </button>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-num">第 ${idx + 1} 題</span>
+            <span class="q-tag">${item.tag}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="explanation ${chosen !== null ? 'show' : ''}">
+            <strong>${chosen === item.ans ? '✅ 答對了！' : '💡 觀念解析：'}</strong>${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      if (container.innerHTML === '' && showWrongOnly) {
+        container.innerHTML = `<div class="white-card" style="text-align:center;">🎉 目前沒有答錯的題目喔！繼續保持！</div>`;
+      }
+
+      updateStats();
+    }
+
+    function selectOption(qIdx, optIdx) {
+      if (userAnswers[qIdx] !== null) return;
+      userAnswers[qIdx] = optIdx;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const correct = userAnswers.filter((a, idx) => a === questions[idx].ans).length;
+      const score = correct * 4;
+
+      document.getElementById('stat-answered').textContent = answered;
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-score').textContent = score;
+      document.getElementById('progress-bar').style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function toggleWrongOnly() {
+      showWrongOnly = !showWrongOnly;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = showWrongOnly ? '📋 顯示全部 25 題' : '🔍 只看答錯題目';
+      btn.style.background = showWrongOnly ? '#f9ecc3' : '#fff';
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = new Array(questions.length).fill(null);
+      showWrongOnly = false;
+      const btn = document.getElementById('btn-filter-wrong');
+      btn.textContent = '🔍 只看答錯題目';
+      btn.style.background = '#fff';
+      renderQuiz();
+    }
+
+    renderSentencePractice();
+    renderQuickQuiz();
+    renderQuiz();
+  </script>
+</body>
+</html>
